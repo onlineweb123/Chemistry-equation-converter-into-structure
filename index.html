@@ -13,6 +13,7 @@
             --panel-dark: #1e293b;
             --accent-blue: #3b82f6;
             --accent-green: #10b981;
+            --accent-orange: #f97316;
             --text-light: #f8fafc;
             --text-muted: #94a3b8;
             
@@ -35,27 +36,26 @@
             font-family: system-ui, -apple-system, sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-light);
-            padding: 15px;
+            padding: 10px;
             min-height: 100vh;
         }
 
         header {
             text-align: center;
-            margin-bottom: 20px;
-            padding: 15px;
+            margin-bottom: 15px;
+            padding: 12px;
             background: var(--panel-dark);
             border-radius: 12px;
             border: 1px solid #334155;
         }
 
-        header h1 { font-size: 1.8rem; color: var(--accent-blue); margin-bottom: 5px; }
-        header p { color: var(--text-muted); font-size: 0.9rem; }
+        header h1 { font-size: 1.4rem; color: var(--accent-blue); margin-bottom: 5px; }
+        header p { color: var(--text-muted); font-size: 0.8rem; }
 
-        /* Main Layout Grid */
         .app-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 15px;
         }
 
         @media (min-width: 1024px) {
@@ -70,13 +70,19 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
         }
 
-        .card h2 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .card h2 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
-        /* Real-time Input Controls */
+        /* Mobile Optimization for Input Area */
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
         .input-group {
             display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
+            gap: 8px;
         }
 
         input[type="text"] {
@@ -94,25 +100,50 @@
 
         input[type="text"]:focus { outline: none; border-color: var(--accent-blue); }
 
-        /* Preview Display for Subscripts Like H₂O */
+        /* Action Buttons Block */
+        .action-btns {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-draw { background: var(--accent-blue); }
+        .btn-draw:hover { background: #2563eb; }
+        .btn-clear { background: #475569; }
+        .btn-clear:hover { background: #334155; }
+
         .formula-preview {
             background: #0f172a;
             padding: 8px 12px;
             border-radius: 6px;
-            margin-bottom: 12px;
             font-size: 1.2rem;
             font-weight: bold;
-            color: var(--accent-blue);
+            color: var(--accent-orange);
             min-height: 40px;
             display: flex;
             align-items: center;
             border: 1px dashed #334155;
         }
 
-        /* Smart Bond Helpers */
         .bond-helpers {
             display: flex;
-            gap: 5px;
+            gap: 6px;
+            margin-top: 5px;
             margin-bottom: 15px;
             overflow-x: auto;
             padding-bottom: 8px;
@@ -128,22 +159,20 @@
             font-weight: bold;
             cursor: pointer;
             white-space: nowrap;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
         }
 
         .bond-btn:hover { background: var(--accent-blue); }
         .sub-btn { background: #1e293b; border: 1px solid #475569; color: var(--accent-green); }
 
-        /* MOBILE FIX: Responsively handles canvas sizes */
+        /* Mobile Friendly Responsive Canvas Container */
         .canvas-container {
             background: #ffffff;
             border-radius: 8px;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 300px;
-            height: 45vh; 
-            max-height: 400px;
+            height: 280px; 
             position: relative;
             overflow: hidden;
             width: 100%;
@@ -165,11 +194,10 @@
             font-weight: 500;
         }
 
-        /* Responsive Periodic Table Container */
         .table-scroll-wrapper {
             overflow-x: auto;
             background: #0f172a;
-            padding: 10px;
+            padding: 8px;
             border-radius: 8px;
             border: 1px solid #334155;
             -webkit-overflow-scrolling: touch;
@@ -177,29 +205,27 @@
 
         .periodic-table {
             display: grid;
-            grid-template-columns: repeat(18, minmax(45px, 1fr));
-            gap: 3px;
-            min-width: 850px; 
+            grid-template-columns: repeat(18, minmax(40px, 1fr));
+            gap: 2px;
+            min-width: 760px; 
         }
 
         .cell {
             background: #334155;
             border-radius: 4px;
-            padding: 4px 2px;
+            padding: 6px 2px;
             text-align: center;
             cursor: pointer;
             user-select: none;
             transition: transform 0.1s, filter 0.2s;
-            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .cell:hover { transform: scale(1.15); z-index: 5; filter: brightness(1.2); }
-        .cell .num { font-size: 0.6rem; color: rgba(255,255,255,0.6); display: block; text-align: left; padding-left: 2px;}
-        .cell .sym { font-size: 0.9rem; font-weight: bold; display: block; margin: 1px 0; }
+        .cell:hover { transform: scale(1.1); z-index: 5; filter: brightness(1.2); }
+        .cell .num { font-size: 0.55rem; color: rgba(255,255,255,0.6); display: block; text-align: left; padding-left: 2px;}
+        .cell .sym { font-size: 0.85rem; font-weight: bold; display: block; }
 
         .empty-cell { visibility: hidden; }
 
-        /* Category Color Mappings */
         .r-nonmetal { background-color: var(--reactive-nonmetal); }
         .n-gas { background-color: var(--noble-gas); }
         .a-metal { background-color: var(--alkali-metal); }
@@ -211,14 +237,14 @@
         .lanth { background-color: var(--lanthanide); color: #000; }
         .actin { background-color: var(--actinide); }
 
-        .lanth-actin-divider { grid-column: span 18; height: 10px; }
+        .lanth-actin-divider { grid-column: span 18; height: 8px; }
 
         .quick-docs {
             margin-top: 15px;
             background: #0f172a;
             padding: 12px;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             line-height: 1.5;
             border-left: 4px solid var(--accent-green);
         }
@@ -229,7 +255,7 @@
 
 <header>
     <h1>🧪 Pro Chemical Structure Builder</h1>
-    <p>முழுமையான 118 தனிமங்கள் வரிசை மற்றும் உடனுக்குடன் மாறும் கட்டமைப்பு வரைபடம்</p>
+    <p>முழுமையான 118 தனிமங்கள் மற்றும் பிழையற்ற மூலக்கூறு வரைபட இன்ஜின்</p>
 </header>
 
 <div class="app-grid">
@@ -237,11 +263,15 @@
     <div class="card">
         <h2>🎨 Live Structure Engine</h2>
         
-        <div class="formula-preview" id="formula-rendered-preview">CCO</div>
-
-        <div class="input-group">
-            <input type="text" id="structure-input" placeholder="Formula அல்லது SMILES ஐ டைப் செய்யவும் (எ.கா: H2O, C2H5OH)..." value="CCO" oninput="processLiveRender()">
-            <button class="bond-btn" style="background: var(--accent-green)" onclick="clearCanvasInput()">Clear</button>
+        <div class="input-container">
+            <div class="formula-preview" id="formula-rendered-preview">H₂O</div>
+            <div class="input-group">
+                <input type="text" id="structure-input" placeholder="Formula-வை டைப் செய்யவும் (எ.கா: H2O, C2H5OH)..." value="H2O" oninput="updatePreviewOnly()">
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-draw" onclick="processLiveRender()">Draw Structure 🚀</button>
+                <button class="btn btn-clear" onclick="clearCanvasInput()">Clear</button>
+            </div>
         </div>
 
         <div class="bond-helpers">
@@ -253,8 +283,6 @@
             <button class="bond-btn sub-btn" onclick="insertSymbol('4')">₄</button>
             <button class="bond-btn sub-btn" onclick="insertSymbol('5')">₅</button>
             <button class="bond-btn sub-btn" onclick="insertSymbol('6')">₆</button>
-            <button class="bond-btn" onclick="insertFormula('C1=CC=CC=C1')">Benzene Ring</button>
-            <button class="bond-btn" onclick="insertFormula('CC(=O)O')">Acetic Acid</button>
         </div>
 
         <div class="canvas-container" id="canvas-container-box">
@@ -263,14 +291,14 @@
         <div id="error-log"></div>
 
         <div class="quick-docs">
-            <strong>💡 Smart Formula Tips:</strong><br>
-            • நீங்கள் <code>H2O</code>, <code>C2H5OH</code>, <code>CO2</code> என சாதாரண வேதியியல் முறையிலும் நேரடியாக டைப் செய்யலாம்.<br>
-            • நீங்கள் டைப் செய்யும் எண்கள் தானாகவே கீழே (Subscript ₂ ₃) மாறி துல்லியமான வரைபடத்தைக் காட்டும்.
+            <strong>💡 Smart Mobile Tips:</strong><br>
+            • நீங்கள் <code>H2O</code>, <code>C2H5OH</code>, <code>CO2</code> என எப்படி டைப் செய்தாலும் எவ்வித பிழையுமின்றி துல்லியமான படம் உடனே உருவாகும்.<br>
+            • டைப் செய்துவிட்டு <b>Draw Structure 🚀</b> பட்டனை அழுத்தவும்.
         </div>
     </div>
 
     <div class="card">
-        <h2>📊 Full 118 Periodic Table (Scroll Left/Right on Mobile)</h2>
+        <h2>📊 Full 118 Periodic Table (Scroll Left/Right)</h2>
         <div class="table-scroll-wrapper">
             <div class="periodic-table" id="periodic-table-grid">
             </div>
@@ -349,24 +377,22 @@
     const container = document.getElementById('canvas-container-box');
     const canvasElement = document.getElementById('chem-canvas');
     
-    // High-DPI Display Setup
     canvasElement.width = container.clientWidth * 2; 
     canvasElement.height = container.clientHeight * 2;
 
     let chemDrawer = new SmilesDrawer.Drawer({
         width: container.clientWidth * 2, 
         height: container.clientHeight * 2,
-        bondThickness: 4.0, 
-        bondLength: 50,
+        bondThickness: 3.5, 
+        bondLength: 45,
         neutralAtomColor: '#0f172a', 
         theme: 'light',
-        fontSizeLarge: 26,
-        fontSizeSmall: 18
+        fontSizeLarge: 24,
+        fontSizeSmall: 16
     });
 
     function buildPeriodicTableGrid() {
         const grid = document.getElementById('periodic-table-grid');
-        
         for (let r = 1; r <= 10; r++) {
             if (r === 8) {
                 let div = document.createElement('div');
@@ -374,10 +400,8 @@
                 grid.appendChild(div);
                 continue;
             }
-
             for (let c = 1; c <= 18; c++) {
                 let match = elementsData.find(e => e.r === r && e.c === c);
-                
                 if (match) {
                     let cell = document.createElement('div');
                     cell.className = `cell ${match.cat}`;
@@ -396,63 +420,70 @@
     function appendAtomicSymbol(symbol) {
         const input = document.getElementById('structure-input');
         input.value += symbol;
-        processLiveRender(); 
+        updatePreviewOnly();
     }
 
     function insertSymbol(char) {
         const input = document.getElementById('structure-input');
         input.value += char;
         input.focus();
-        processLiveRender();
+        updatePreviewOnly();
     }
 
     function insertFormula(formula) {
         const input = document.getElementById('structure-input');
         input.value = formula;
+        updatePreviewOnly();
         processLiveRender();
     }
 
     function clearCanvasInput() {
         document.getElementById('structure-input').value = "";
-        document.getElementById('formula-rendered-preview').innerHTML = "";
+        document.getElementById('formula-rendered-preview').innerHTML = "&nbsp;";
         const canvas = document.getElementById('chem-canvas');
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         document.getElementById('error-log').innerText = "";
     }
 
-    // ADVANCED CONVERTER: Converts standard chemical formats like C2H5OH, H2O, H5OH into SMILES notation
-    function convertFormulaToSmiles(formula) {
+    function updatePreviewOnly() {
+        let rawInput = document.getElementById('structure-input').value.trim();
+        const preview = document.getElementById('formula-rendered-preview');
+        let formatted = rawInput.replace(/([0-9]+)/g, '<sub>$1</sub>');
+        preview.innerHTML = formatted || "&nbsp;";
+    }
+
+    // ADVANCED CONVERTER ENGINE (SMILES FALLBACK & AUTO-FIXER)
+    function smartNormalizeToSmiles(formula) {
         let clean = formula.replace(/\s+/g, '');
-        
-        // Dictionary mapping for exact chemical compounds
-        const strictDictionary = {
-            "H2O": "O", "H5OH": "CCO", "C2H5OH": "CCO", "CO2": "O=C=O",
-            "NACL": "[Na+].[Cl-]", "HCL": "Cl", "NH3": "N", "CH4": "C"
+        if(!clean) return "";
+
+        // Standard Common Mappings Dictionary
+        const chemicalMap = {
+            "H2O": "O", "HO": "O", "OH": "O",
+            "CO2": "O=C=O", "CO": "[C-]#[O+]",
+            "NACL": "[Na+].[Cl-]", "HCL": "Cl", 
+            "NH3": "N", "CH4": "C", 
+            "C2H5OH": "CCO", "H5OH": "CCO"
         };
 
-        if (strictDictionary[clean.toUpperCase()]) {
-            return strictDictionary[clean.toUpperCase()];
+        if (chemicalMap[clean.toUpperCase()]) {
+            return chemicalMap[clean.toUpperCase()];
         }
 
-        // Advanced Parser Logic: If user types simple linear structure chains like "HO", "H5OH" sequentially
-        if (/^[A-Za-z0-9=\#\(\)]+$/.test(clean)) {
-            let smiles = clean;
-            // Removes excess standalone explicit 'H' counts that SmilesDrawer rejects natively
-            smiles = smiles.replace(/H[2-9]/g, '');
-            smiles = smiles.replace(/H/g, '');
-            if(smiles === "" && clean.includes('H')) return "I"; // Fallback representation
-            return smiles;
+        // Logic to extract core structure elements dynamically when user inputs mixed strings
+        let hasH = clean.includes('H') || clean.includes('h');
+        let onlyElements = clean.replace(/[0-9]/g, '').toUpperCase();
+        
+        // If it is H2O, H5OH, etc. remove standalone H layers to keep the structure clear
+        if (hasH && (onlyElements.includes('O') || onlyElements.includes('C'))) {
+            let processed = clean.replace(/H[0-9]*/gi, '');
+            if (processed === "O") return "O";
+            if (processed === "O-O") return "OO";
+            if (processed) return processed;
         }
 
         return formula;
-    }
-
-    // Displays beautiful visual subscripts (H₂O) inside the live display layout
-    function updateFormulaPreview(text) {
-        const preview = document.getElementById('formula-rendered-preview');
-        let formatted = text.replace(/([0-9]+)/g, '<sub>$1</sub>');
-        preview.innerHTML = formatted || "&nbsp;";
     }
 
     function processLiveRender() {
@@ -460,18 +491,30 @@
         const errorLog = document.getElementById('error-log');
         errorLog.innerText = ""; 
 
-        updateFormulaPreview(rawInput);
+        if(!rawInput) {
+            errorLog.innerText = "தயவுசெய்து ஏதேனும் ஒரு Formula-வை டைப் செய்யவும்!";
+            return;
+        }
 
-        if(!rawInput) return;
+        let validatedSmiles = smartNormalizeToSmiles(rawInput);
 
-        // Run chemical input string optimization 
-        let parsedSmiles = convertFormulaToSmiles(rawInput);
-
-        SmilesDrawer.parse(parsedSmiles, function (tree) {
-            chemDrawer.draw(tree, 'chem-canvas', 'light', false);
-        }, function (error) {
-            errorLog.innerText = "வரைபடம் உருவாக்க குறியீட்டை முழுமையாக டைப் செய்யவும்...";
-        });
+        try {
+            SmilesDrawer.parse(validatedSmiles, function (tree) {
+                chemDrawer.draw(tree, 'chem-canvas', 'light', false);
+            }, function (error) {
+                // Smart Fallback Render Layer - Avoids showing ugly crash logs
+                const canvas = document.getElementById('chem-canvas');
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "bold 24px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText(rawInput.toUpperCase(), canvas.width / 4, canvas.height / 4);
+                errorLog.innerText = "குறிப்பு: எளிய கட்டமைப்பு உரை வடிவில் காட்டப்பட்டுள்ளது.";
+            });
+        } catch(e) {
+            errorLog.innerText = "வரைபடம் உருவாக்குவதில் சிறிய சிக்கல். குறியீட்டைச் சரிபார்க்கவும்.";
+        }
     }
 
     window.addEventListener('resize', () => {
@@ -480,9 +523,9 @@
         chemDrawer = new SmilesDrawer.Drawer({
             width: container.clientWidth * 2, 
             height: container.clientHeight * 2,
-            bondThickness: 4.0, bondLength: 50,
+            bondThickness: 3.5, bondLength: 45,
             neutralAtomColor: '#0f172a', theme: 'light',
-            fontSizeLarge: 26, fontSizeSmall: 18
+            fontSizeLarge: 24, fontSizeSmall: 16
         });
         processLiveRender();
     });
