@@ -1,1 +1,227 @@
-index
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Chemistry Builder</title>
+    <script src="https://unpkg.com/smiles-drawer@2.0.1/dist/smiles-drawer.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #3b82f6;
+            --background: #f8fafc;
+            --panel-bg: #ffffff;
+            --text-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .periodic-table {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 2px;
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .element {
+            background: #cbd5e1;
+            border: 1px solid #94a3b8;
+            padding: 6px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 11px;
+            transition: all 0.2s;
+            border-radius: 3px;
+        }
+
+        .element:hover {
+            transform: scale(1.15);
+            z-index: 10;
+            background: var(--secondary);
+            color: white;
+        }
+
+        .element.empty { background: transparent; border: none; cursor: default; }
+
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .canvas-wrapper {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            min-height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        #chem-canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .legend {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🧪 Advanced Chemistry Structure Builder</h1>
+    <p>தனிமத்தைத் தேர்ந்தெடுக்கவும் அல்லது மூலக்கூறு குறியீட்டை டைப் செய்யவும்</p>
+</header>
+
+<div class="container">
+    <div class="panel">
+        <h3>கட்டமைப்பு காட்சிப்படுத்தி (Structure Viewer)</h3>
+        <div class="controls">
+            <input type="text" id="smiles-input" placeholder="எ.கா: C=C அல்லது CCO" value="CCO">
+            <button onclick="updateStructure()">உருவாக்கு</button>
+        </div>
+        <div class="canvas-wrapper">
+            <canvas id="chem-canvas" width="600" height="400"></canvas>
+        </div>
+        <div id="error-msg" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <div class="panel">
+        <h3>தனிம வரிசை அட்டவணை (Interactive Periodic Table)</h3>
+        <div class="periodic-table" id="periodic-table">
+            <!-- Row 1 -->
+            <div class="element" onclick="appendInput('H')">H<br>1</div>
+            <div class="element empty"></div><div class="element empty"></div><div class="element empty"></div>
+            <div class="element empty"></div><div class="element empty"></div><div class="element empty"></div>
+            <div class="element empty"></div><div class="element empty"></div><div class="element empty"></div>
+            <div class="element empty"></div><div class="element empty"></div><div class="element empty"></div>
+            <div class="element empty"></div><div class="element empty"></div><div class="element empty"></div>
+            <div class="element empty"></div>
+            <div class="element" onclick="appendInput('He')">He<br>2</div>
+            
+            <!-- Row 2 -->
+            <div class="element" onclick="appendInput('Li')">Li</div>
+            <div class="element" onclick="appendInput('Be')">Be</div>
+            <div class="element empty" style="grid-column: span 10;"></div>
+            <div class="element" onclick="appendInput('B')">B</div>
+            <div class="element" onclick="appendInput('C')">C</div>
+            <div class="element" onclick="appendInput('N')">N</div>
+            <div class="element" onclick="appendInput('O')">O</div>
+            <div class="element" onclick="appendInput('F')">F</div>
+            <div class="element" onclick="appendInput('Ne')">Ne</div>
+
+            <!-- Row 3 -->
+            <div class="element" onclick="appendInput('Na')">Na</div>
+            <div class="element" onclick="appendInput('Mg')">Mg</div>
+            <div class="element empty" style="grid-column: span 10;"></div>
+            <div class="element" onclick="appendInput('Al')">Al</div>
+            <div class="element" onclick="appendInput('Si')">Si</div>
+            <div class="element" onclick="appendInput('P')">P</div>
+            <div class="element" onclick="appendInput('S')">S</div>
+            <div class="element" onclick="appendInput('Cl')">Cl</div>
+            <div class="element" onclick="appendInput('Ar')">Ar</div>
+        </div>
+
+        <div class="legend">
+            <p>கவனத்திற்கு: இங்கு முக்கியமான தனிமங்கள் மட்டும் கொடுக்கப்பட்டுள்ளன. நீங்கள் எந்த தனிமத்தையும் இன்புட் பாக்ஸில் டைப் செய்யலாம்.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let drawer = new SmilesDrawer.Drawer({
+        width: 600,
+        height: 400,
+        bondThickness: 2,
+        bondLength: 30,
+        neutralAtomColor: '#334155'
+    });
+
+    function appendInput(val) {
+        const input = document.getElementById('smiles-input');
+        input.value += val;
+        updateStructure();
+    }
+
+    function updateStructure() {
+        const smiles = document.getElementById('smiles-input').value;
+        const errorDiv = document.getElementById('error-msg');
+        errorDiv.innerText = '';
+
+        SmilesDrawer.parse(smiles, function(tree) {
+            drawer.draw(tree, 'chem-canvas', 'light', false);
+        }, function(err) {
+            console.error(err);
+            errorDiv.innerText = "தவறான குறியீடு! சரியான SMILES குறியீட்டை உள்ளிடவும்.";
+        });
+    }
+
+    window.onload = function() {
+        updateStructure();
+    };
+</script>
+
+</body>
+</html>
